@@ -250,6 +250,53 @@ Look listener configuration:
 	}
 ```
 
+It's easy to configure listeners,we need a container that configure destination,converter,connectionFactory and listener.
+we need a message listener adapter,where configure conversion and inject the class that implements the message reception operation, and we set which is the method listener,in my case is a constant.
+
+Now look a interface that all my receivers must implements:
+
+```java
+
+@FunctionalInterface
+public interface RabbitListener<T> {
+
+	public void receiveMessage(T msg);	
+}
+
+``` 
+
+Using generic types, we can implements any bean as Message.  
+Look one of the implementations:
+
+```java
+@Component
+public class ListenerCustomer implements RabbitListener<CustomerMsg>{
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ListenerCustomer.class);
+    
+    @Override
+    public void receiveMessage(CustomerMsg message) {
+    	
+    	try {
+			ObjectMapper mapper = new ObjectMapper();
+			String json = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(message);
+			
+			LOGGER.debug("Receive Nessage: \n"+json);
+			
+		} catch (JsonProcessingException e) {
+			LOGGER.error("Error: ", e);
+		}   
+    }
+}
+```
+
+RabbitListener<CustomerMsg> assign message bean type,in this case CustomerMsg (in the common project).  
+Only show the message received in log.
+
+Only with this steps we can write and read easily working with rabbitMQ.  
+Complete example have 2 queues for show how to configure multiple listeners and multiple writers.
+
+
 ***
 
 Thanks to :  
