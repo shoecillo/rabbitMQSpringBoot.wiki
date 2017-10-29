@@ -95,36 +95,49 @@ With this we declare a queue,a topic exchange and a binder of both:
 
 ```java
 
-/**
-	 * 
-	 * @return Queue
-	 */
 	@Bean(name ="queueCustomer")
 	Queue queueCustomer() {
 		return new Queue(qCustomer, true);
 	}
-	
-	/**
-	 * 
-	 * @return TopicExchange
-	 */
 	@Bean(name="exchangeCustomer")
 	TopicExchange exchangeCustomer() {
 		return new TopicExchange(topicName);
 	}
-	
-	/**
-	 * 
-	 * @param queueCustomer
-	 * @param exchangeCustomer
-	 * @return Binding
-	 */
 	@Bean(name="bindingCustomer")
 	Binding bindingCustomer(Queue queueCustomer, TopicExchange exchangeCustomer) {
 		return BindingBuilder.bind(queueCustomer).to(exchangeCustomer).with(qCustomer);
 	}
 
 ```
+
+Next step is declare a connectionFactory with the rabbitMQ host(brokerUrl) and configure a json message converter:
+
+```java
+        @Bean
+	public ConnectionFactory connectionFactory() {
+		CachingConnectionFactory connectionFactory = new CachingConnectionFactory(brokerUrl);
+		connectionFactory.setUsername(user);
+		connectionFactory.setPassword(pwd);
+		
+		return connectionFactory;
+	}
+	@Bean
+	public MessageConverter jsonMessageConverter() {
+		return new Jackson2JsonMessageConverter();
+	}
+```
+Last step is configure the rabbitTemplate:
+
+```java
+        @Bean(name="rabbitTemplateCustomer")
+	public RabbitTemplate rabbitTemplateCustomer() {
+		RabbitTemplate template = new RabbitTemplate(connectionFactory());
+		template.setRoutingKey(qCustomer);
+		template.setMessageConverter(jsonMessageConverter());
+		return template;
+	}
+```
+[a link](https://github.com/shoecillo/rabbitMQSpringBoot/blob/master/rabbitPublisher/src/main/java/com/sh/app/AppRabbitPublisher.java)
 
 ***
 
