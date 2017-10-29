@@ -36,7 +36,8 @@ We have 3 modules:
 
 ## rabbitBeanMessages
 
-This module have 2 POJO Beans,for customers and for shops.SpringBoot send and receive this type of objects.
+This module have 2 POJO Beans,for customers and for shops.SpringBoot send and receive this type of objects.  
+Look shop bean:
 
 ```java
 
@@ -83,7 +84,49 @@ public class ShopMsg {
 	}
 }
 ```
+## rabbitPublisher 
 
+This module have the functionality of publish messages on rabbitMQ.  
+Also have REST controllers for publish messages with HTTP calls.
+
+Look the configuration.
+
+With this we declare a queue,a topic exchange and a binder of both:
+
+```java
+
+/**
+	 * 
+	 * @return Queue
+	 */
+	@Bean(name ="queueCustomer")
+	Queue queueCustomer() {
+		return new Queue(qCustomer, true);
+	}
+	
+	/**
+	 * 
+	 * @return TopicExchange
+	 */
+	@Bean(name="exchangeCustomer")
+	TopicExchange exchangeCustomer() {
+		return new TopicExchange(topicName);
+	}
+	
+	/**
+	 * 
+	 * @param queueCustomer
+	 * @param exchangeCustomer
+	 * @return Binding
+	 */
+	@Bean(name="bindingCustomer")
+	Binding bindingCustomer(Queue queueCustomer, TopicExchange exchangeCustomer) {
+		return BindingBuilder.bind(queueCustomer).to(exchangeCustomer).with(qCustomer);
+	}
+
+```
+
+***
 
 Thanks to :  
 [RabbitMQ](https://www.rabbitmq.com/)  
