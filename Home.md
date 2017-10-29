@@ -30,11 +30,11 @@ Dependencies:
 ```
 
 We have 3 modules:
-* rabbitPublisher - write in rabbit queues
-* rabbitReader  - read the rabbit queues
-* rabbitBeanMessages - Common Beans shared  between both modules
+* [rabbit Publisher](#rabbit-publisher) - write in rabbit queues
+* [rabbit Reader](#rabbit-reader)  - read the rabbit queues
+* [rabbit Bean Messages](#rabbit-bean-messages) - Common Beans shared  between both modules
 
-## (#rabbitBeanMessages)
+## rabbit Bean Messages
 
 This module have 2 POJO Beans,for customers and for shops.SpringBoot send and receive this type of objects.  
 Look shop bean:
@@ -84,7 +84,7 @@ public class ShopMsg {
 	}
 }
 ```
-## (#rabbitPublisher)
+## rabbit Publisher
 
 This module have the functionality of publish messages on rabbitMQ.  
 Also have REST controllers for publish messages with HTTP calls.
@@ -197,7 +197,7 @@ The operation [rabbitCustomer.convertAndSend(msg)] convert msg in JSON and send 
 
 The other class is a REST controller with little API for publish messages.
 
-## (#rabbitReader)
+## rabbit Reader
 
 This module have the functionality of listen messages from rabbitMQ.  
 Create 2 listeners for 2 different queues but sharing topic exchange.
