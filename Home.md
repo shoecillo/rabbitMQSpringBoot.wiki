@@ -139,6 +139,29 @@ Last step is configure the rabbitTemplate:
 ```
 This configuration is in [AppRabbitPublisher.java](https://github.com/shoecillo/rabbitMQSpringBoot/blob/master/rabbitPublisher/src/main/java/com/sh/app/AppRabbitPublisher.java)
 
+This is the module structure:
+
+```
+│   pom.xml
+├───src
+    ├───main
+    ├───java
+    │   └───com
+    │       └───sh
+    │           ├───app
+    │           │       AppRabbitPublisher.java
+    │           │
+    │           ├───ctrl
+    │           │       RabbitController.java
+    │           │
+    │           └───producers
+    │                   MsgProducer.java
+    │
+    └───resources
+            application.properties
+
+```
+
 ***
 
 Thanks to :  
