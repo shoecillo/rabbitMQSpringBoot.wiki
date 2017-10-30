@@ -30,9 +30,9 @@ Dependencies:
 ```
 
 We have 3 modules:
-* [rabbit Publisher](#rabbit-publisher) - write in rabbit queues
-* [rabbit Reader](#rabbit-reader)  - read the rabbit queues
 * [rabbit Bean Messages](#rabbit-bean-messages) - Common Beans shared  between both modules
+* [rabbit Publisher](#rabbit-publisher) - write in rabbit queues
+* [rabbit Reader](#rabbit-reader)  - read the rabbit queues and SSE demo
 
 ## rabbit Bean Messages
 
