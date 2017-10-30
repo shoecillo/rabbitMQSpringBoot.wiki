@@ -417,6 +417,7 @@ eventSource.onerror = e => {
 ```
 
 EventSource open a connection with '/stream.action',server side,and wait for events,not is a loop,is reactive.  
+[Here Event Source MDN](https://developer.mozilla.org/es/docs/Web/API/EventSource)  
 When declare this object the connection is opened, then in server side,controller '/stream.action' create a new SseEmitter and add it to list.
 When @EventListener receive a rabbit message, send the object via SseEmitter.send(),and parse the Bean into JSON,then we'll receive a JSON object in client side function 'onmessage'.
 
