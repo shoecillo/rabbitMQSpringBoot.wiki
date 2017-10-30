@@ -416,8 +416,11 @@ eventSource.onerror = e => {
 
 ```
 
+EventSource open a connection with '/stream.action',server side,and wait for events,not is a loop,is reactive.  
+When declare this object the connection is opened, then in server side,controller '/stream.action' create a new SseEmitter and add it to list.
+When @EventListener receive a rabbit message, send the object via SseEmitter.send(),and parse the Bean into JSON,then we'll receive a JSON object in client side function 'onmessage'.
 
-I used AngularJS 1.6 for client side
+I used AngularJS 1.6 for client side and create a little application for show in a table all the customer messages.
 
 Only with this steps we can write and read easily working with rabbitMQ.  
 Complete example have 2 queues for show how to configure multiple listeners and multiple writers.
