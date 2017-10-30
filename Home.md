@@ -1,6 +1,6 @@
-## RabbitMQ SpringBoot Example
+## RabbitMQ SpringBoot and SSE Example
 
-Example of how to create reader and writer SpringBoot applications implementing rabbitMQ.  
+Example of how to create reader and writer SpringBoot applications implementing rabbitMQ and SSE(Server-side-events).  
 
 Dependencies:
 
